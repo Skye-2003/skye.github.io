@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>生日快乐 - 儿童专属版</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Comic Sans MS", "幼圆", "微软雅黑", sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #e0f7ff 0%, #b3e5fc 50%, #81d4fa 100%);
+            min-height: 100vh;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* 卡通贴纸装饰 */
+        .sticker {
+            position: absolute;
+            width: 60px;
+            height: 60px;
+            z-index: 1;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .sticker-1 {
+            top: 10%;
+            left: 5%;
+            animation-delay: 0s;
+        }
+
+        .sticker-2 {
+            top: 20%;
+            right: 8%;
+            animation-delay: 1s;
+        }
+
+        .sticker-3 {
+            bottom: 15%;
+            left: 10%;
+            animation-delay: 2s;
+        }
+
+        .sticker-4 {
+            bottom: 25%;
+            right: 5%;
+            animation-delay: 3s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(5deg); }
+        }
+
+        /* 页面容器 */
+        .container {
+            width: 90%;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* 上部标题 - 修改跳动动画为更活泼的效果 */
+        .header {
+            text-align: center;
+            margin: 30px 0;
+        }
+
+        .header h1 {
+            font-size: 4rem;
+            color: #0277bd;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+            /* 新的跳动动画，更有节奏感 */
+            animation: jump 0.8s ease-in-out infinite;
+        }
+
+        /* 标题跳动动画 */
+        @keyframes jump {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px) scale(1.1); }
+        }
+
+        /* 中部蛋糕 - 替换为新蛋糕图片并调整样式 */
+        .cake-section {
+            text-align: center;
+            margin: 20px 0;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .cake {
+            width: 350px; /* 调整宽度适配新蛋糕图 */
+            height: auto; /* 自动高度保持比例 */
+            margin: 0 auto;
+            border-radius: 15px; /* 圆角更贴合卡通风格 */
+            transition: transform 0.3s ease;
+        }
+
+        .cake:hover {
+            transform: scale(1.05);
+        }
+
+        /* 下部祝福语 - 新增跳动动画，取消滚动 */
+        .wishes-section {
+            text-align: center;
+            margin: 40px 0;
+            padding: 20px;
+            background-color: rgba(255,255,255,0.8);
+            border-radius: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .wishes {
+            font-size: 1.8rem;
+            color: #01579b;
+            height: 60px;
+            line-height: 60px;
+            /* 给祝福语添加跳动动画，延迟0.2秒错开标题动画 */
+            animation: jump 0.8s ease-in-out 0.2s infinite;
+        }
+
+        /* 移除滚动动画，让祝福语固定显示 */
+        .wish-item {
+            width: 100%;
+        }
+
+        /* 烟花和彩带特效容器 */
+        #fireworks-container, #confetti-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 9999;
+        }
+
+        /* 响应式适配 - 调整蛋糕和文字大小 */
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2.5rem;
+            }
+            .cake {
+                width: 250px; /* 移动端蛋糕宽度 */
+            }
+            .wishes {
+                font-size: 1.4rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 卡通贴纸装饰 -->
+    <img src="https://cdn-icons-png.flaticon.com/128/188/188960.png" class="sticker sticker-1" alt="气球贴纸">
+    <img src="https://cdn-icons-png.flaticon.com/128/833/833472.png" class="sticker sticker-2" alt="星星贴纸">
+    <img src="https://cdn-icons-png.flaticon.com/128/2926/2926622.png" class="sticker sticker-3" alt="礼物贴纸">
+    <img src="https://cdn-icons-png.flaticon.com/128/187/187898.png" class="sticker sticker-4" alt="派对帽贴纸">
+
+    <!-- 特效容器 -->
+    <div id="fireworks-container"></div>
+    <div id="confetti-container"></div>
+
+    <!-- 主容器 -->
+    <div class="container">
+        <!-- 上部标题 -->
+        <div class="header">
+            <h1>生日快乐！</h1>
+        </div>
+
+        <!-- 中部蛋糕 - 替换为新的蛋糕图片链接 -->
+        <div class="cake-section" id="cake-section">
+            <img src="cake.png" class="cake" alt="生日蛋糕">
+                 class="cake" alt="生日蛋糕">
+        </div>
+
+        <!-- 下部祝福语 -->
+        <div class="wishes-section">
+            <div class="wishes" id="wishes">
+                <div class="wish-item">健康成长，快乐无忧！</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 音频资源 -->
+    <audio id="birthday-song" loop>
+        <source src="https://actions.google.com/sounds/v1/holiday_sounds/happy_birthday_song.ogg" type="audio/ogg">
+        <source src="https://actions.google.com/sounds/v1/holiday_sounds/happy_birthday_song.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="celebration-sound">
+        <source src="https://actions.google.com/sounds/v1/celebrations/celebration_cheer.ogg" type="audio/ogg">
+        <source src="https://actions.google.com/sounds/v1/celebrations/celebration_cheer.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        // 页面加载完成后执行
+        document.addEventListener('DOMContentLoaded', function() {
+            // 1. 自动播放生日歌
+            const birthdaySong = document.getElementById('birthday-song');
+            // 处理浏览器自动播放策略（需要用户交互）
+            document.addEventListener('click', function() {
+                if (birthdaySong.paused) {
+                    birthdaySong.play().catch(err => console.log('播放需要用户交互:', err));
+                }
+            }, { once: true });
+
+            // 2. 蛋糕点击特效
+            const cakeSection = document.getElementById('cake-section');
+            const celebrationSound = document.getElementById('celebration-sound');
+            
+            cakeSection.addEventListener('click', function() {
+                // 播放庆祝音效
+                celebrationSound.currentTime = 0;
+                celebrationSound.play();
+                
+                // 创建烟花特效
+                createFireworks();
+                
+                // 创建彩带特效
+                createConfetti();
+            });
+
+            // 3. 烟花特效函数
+            function createFireworks() {
+                const container = document.getElementById('fireworks-container');
+                container.innerHTML = '';
+                
+                const colors = ['#ff0000', '#00ff00', '#0000ff', '#ffff00', '#ff00ff', '#00ffff'];
+                
+                // 创建10个烟花
+                for (let i = 0; i < 10; i++) {
+                    const firework = document.createElement('div');
+                    const size = Math.random() * 100 + 50;
+                    const x = Math.random() * 100;
+                    const y = Math.random() * 80;
+                    const color = colors[Math.floor(Math.random() * colors.length)];
+                    
+                    firework.style.cssText = `
+                        position: absolute;
+                        left: ${x}%;
+                        top: ${y}%;
+                        width: ${size}px;
+                        height: ${size}px;
+                        border-radius: 50%;
+                        background: radial-gradient(circle, ${color} 0%, transparent 70%);
+                        opacity: 0;
+                        animation: firework 1.5s ease-out forwards;
+                    `;
+                    
+                    container.appendChild(firework);
+                }
+                
+                // 烟花动画
+                const style = document.createElement('style');
+                style.textContent = `
+                    @keyframes firework {
+                        0% { transform: scale(0); opacity: 1; }
+                        50% { transform: scale(1); opacity: 1; }
+                        100% { transform: scale(1.5); opacity: 0; }
+                    }
+                `;
+                document.head.appendChild(style);
+            }
+
+            // 4. 彩带特效函数
+            function createConfetti() {
+                const container = document.getElementById('confetti-container');
+                container.innerHTML = '';
+                
+                // 创建100条彩带
+                for (let i = 0; i < 100; i++) {
+                    const confetti = document.createElement('div');
+                    const size = Math.random() * 10 + 5;
+                    const x = Math.random() * 100;
+                    const y = -10;
+                    const rotation = Math.random() * 360;
+                    const color = `hsl(${Math.random() * 360}, 100%, 50%)`;
+                    const duration = Math.random() * 3 + 2;
+                    
+                    confetti.style.cssText = `
+                        position: absolute;
+                        left: ${x}%;
+                        top: ${y}px;
+                        width: ${size}px;
+                        height: ${size * 3}px;
+                        background: ${color};
+                        border-radius: ${Math.random() * 5}px;
+                        transform: rotate(${rotation}deg);
+                        opacity: ${Math.random() * 0.5 + 0.5};
+                        animation: confetti-fall ${duration}s linear forwards;
+                    `;
+                    
+                    container.appendChild(confetti);
+                }
+                
+                // 彩带下落动画
+                const style = document.createElement('style');
+                style.textContent = `
+                    @keyframes confetti-fall {
+                        0% { transform: translateY(0) rotate(0deg); }
+                        100% { transform: translateY(100vh) rotate(720deg); }
+                    }
+                `;
+                document.head.appendChild(style);
+            }
+        });
+    </script>
+</body>
+</html>
